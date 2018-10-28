@@ -1,7 +1,7 @@
-Welcome to the RESTfulWS wiki!
+# RESTfulWS wiki!
 
 
-Acerca de: 
+-Acerca de: 
 
 La estructura del código del proyecto final se basará en la contenida en la práctica del tema 12, Hypermedia control en
 RESTful Web Services, donde hasta este punto se habrá elaborado al menos el recurso user y se tendrá conocimiento de
