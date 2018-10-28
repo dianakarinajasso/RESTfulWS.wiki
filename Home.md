@@ -25,55 +25,6 @@ El recurso file se encargará de descargar y borrar archivos especificados en el
 con los parámetros file de tipo MultipartFile; name para el nombre y dir para el directorio objetivo.
 
 
-# Guías: 
-
-- showOptions:
-a. Los métodos HTTP permitidos serán agregados al response header llamado Allow
-b. La documentación de éste y otros recursos será manejada por el modelo OptionsDoc parte del paquete
-utm.model, que ha sido anotado por @XmlRootElement y tiene como único atributo un
-HashMap<HttpMethod, String>, donde será almacenada la relación método-descripción. 
-
-- downloadFile:
-a. Si el archivo a descargar no existe, debe mostrarse un error 404 al usuario en su representación, de
-acuerdo al tipo de contenido solicitado (XML o JSON). Para hacer esto, se debe crear una clase en el
-paquete utm.rest.exception llamada ResourceNotFoundException, que heredará las propiedades de
-RuntimeException y a su vez será manejado por la clase CustomExceptionHandler, que ya habría sido
-implementado en el paquete utm.rest.exception
-
-- deleteFile
-a. Si el archivo a borrar no existe, debe mostrarse un error 404 en su representación de acuerdo al tipo de
-contenido solicitado (XML o JSON). Para hacer esto, se debe crear una clase en el paquete
-utm.rest.exception llamada ResourceNotFoundException, que heredará las propiedades de
-RuntimeException y a su vez será manejado por la clase CustomExceptionHandler, que ya habría sido
-implementado en el paquete utm.rest.exception
-b. Borrar el archivo por medio del método implementado en FileServiceImpl.delete y el regreso del String,
-que contiene el nombre del archivo borrado y el HTTP response status ACCEPTED.
-
-- uploadFile:
-a. Si el archivo a subir es vacío, debe enviarse un ResponseEntity con Status BAD_REQUEST.
-b. Subir el archivo por medio del método implementado en FileServiceImpl.uploadFile y regresar un
-ResponseEntity con status CREATED y el link del nuevo recurso en el Header Location.
-
-- Recurso directory
-El recurso directory se encargará de listar el contenido de un directorio especificado en el parámetro dir. 
-
-
-- Instalación
-1.En eclipse selecciona > import
-2.Busca > git -> clone URI
-3.Copiar a partir de un git existente en el workspace
-
-- Crear archivo war
-1.Maven build install
-2.Buscar el archivo en la carpeta folder
-
-- Ejecutar en tomcat
-1.Copiar el archivo generado de la carpeta target a la carpeta webapps en el folder raíz de tomcat
-2.Ir a manager app en el localhos
-3.seleccionar RESTfulWS
-
-
-# Proyecto
 
  
 - Propiedades
@@ -132,5 +83,53 @@ exec-maven- plugin 1.2.1
 maven-war-plugin 2.3 
 
 maven-compiler- plugin 3.1 
+
+
+# Guías: 
+
+- showOptions:
+a. Los métodos HTTP permitidos serán agregados al response header llamado Allow
+b. La documentación de éste y otros recursos será manejada por el modelo OptionsDoc parte del paquete
+utm.model, que ha sido anotado por @XmlRootElement y tiene como único atributo un
+HashMap<HttpMethod, String>, donde será almacenada la relación método-descripción. 
+
+- downloadFile:
+a. Si el archivo a descargar no existe, debe mostrarse un error 404 al usuario en su representación, de
+acuerdo al tipo de contenido solicitado (XML o JSON). Para hacer esto, se debe crear una clase en el
+paquete utm.rest.exception llamada ResourceNotFoundException, que heredará las propiedades de
+RuntimeException y a su vez será manejado por la clase CustomExceptionHandler, que ya habría sido
+implementado en el paquete utm.rest.exception
+
+- deleteFile
+a. Si el archivo a borrar no existe, debe mostrarse un error 404 en su representación de acuerdo al tipo de
+contenido solicitado (XML o JSON). Para hacer esto, se debe crear una clase en el paquete
+utm.rest.exception llamada ResourceNotFoundException, que heredará las propiedades de
+RuntimeException y a su vez será manejado por la clase CustomExceptionHandler, que ya habría sido
+implementado en el paquete utm.rest.exception
+b. Borrar el archivo por medio del método implementado en FileServiceImpl.delete y el regreso del String,
+que contiene el nombre del archivo borrado y el HTTP response status ACCEPTED.
+
+- uploadFile:
+a. Si el archivo a subir es vacío, debe enviarse un ResponseEntity con Status BAD_REQUEST.
+b. Subir el archivo por medio del método implementado en FileServiceImpl.uploadFile y regresar un
+ResponseEntity con status CREATED y el link del nuevo recurso en el Header Location.
+
+- Recurso directory
+El recurso directory se encargará de listar el contenido de un directorio especificado en el parámetro dir. 
+
+
+- Instalación
+1.En eclipse selecciona > import
+2.Busca > git -> clone URI
+3.Copiar a partir de un git existente en el workspace
+
+- Crear archivo war
+1.Maven build install
+2.Buscar el archivo en la carpeta folder
+
+- Ejecutar en tomcat
+1.Copiar el archivo generado de la carpeta target a la carpeta webapps en el folder raíz de tomcat
+2.Ir a manager app en el localhos
+3.seleccionar RESTfulWS
 
 
